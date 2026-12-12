@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halimaw Clash: a Philippine folklore fighting game</title>
+<meta name="description" content="Halimaw Clash is a free fighting game starring Tikbalang, Diwata, Tiktik, Kapre, Duwende, Santelmo, Sirena and Bakunawa. Space combo, Q W E R skills, block, dodge and a screen-filling super each. Play in your browser.">
+<meta property="og:title" content="Halimaw Clash">
+<meta property="og:description" content="8 Philippine folklore creatures. One combo, four skills, block, dodge and a super each. Play free in your browser.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050f18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav class="top">
+  <a class="logo" href="#top">Halimaw <b>Clash</b></a>
+  <div class="links"><a href="#watch">Watch</a><a href="#roster">Fighters</a><a href="#effects">Effects</a><a href="#controls">Controls</a><a class="btn sm" href="play.html">Play</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glowL"></div><div class="glowR"></div><div class="moon"></div><div class="ridge"></div>
+  <img class="fighter f1" id="hf1" src="assets/fighters/kapre.webp" alt="Kapre, the tree giant">
+  <img class="fighter f2" id="hf2" src="assets/fighters/sirena.webp" alt="Sirena, the mermaid">
+  <div class="vs" aria-hidden="true">VS</div>
+  <div class="title">
+    <div class="pills"><span>Free</span><span>8 Halimaw</span><span>Play in browser</span></div>
+    <h1><span class="a">Halimaw</span><span class="b">Clash</span></h1>
+    <p class="tag">Philippine folklore fighters. A combo, four skills, block, dodge and a super each.</p>
+    <div class="cta"><a class="btn" href="play.html">Play now</a><a class="btn ghost" href="#watch">Watch a fight</a></div>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<section id="watch"><div class="wrap dgrid">
+  <div class="screen"><iframe src="play.html?demo=1" title="Live CPU vs CPU Halimaw Clash fight" loading="lazy"></iframe><span class="live">LIVE · CPU vs CPU</span></div>
+  <div>
+    <div class="eyebrow">Same keys as every fighter</div>
+    <h2>Space, Q W E R, X</h2>
+    <p class="lead">Tap Space for a three-hit combo. Q is your heavy, W your mobility, E your control and R your ultimate. Fill the meter and hit X for a cinematic super.</p>
+    <div class="keys">
+      <div class="key"><kbd>␣</kbd>Combo</div><div class="key"><kbd>Q</kbd>Heavy</div><div class="key"><kbd>W</kbd>Dash</div><div class="key"><kbd>E</kbd>Control</div><div class="key"><kbd>R</kbd>Ultimate</div><div class="key x"><kbd>X</kbd>Super</div>
+    </div>
+    <p class="lead">Hold <b>↓</b> or <b>Z</b> to block. Block at the last instant for a <b>parry</b>. Tap <b>Shift</b> to dodge with a burst of invincibility.</p>
+    <a class="btn" href="play.html">Play now</a>
+  </div>
+</div></section>
+
+<section id="roster"><div class="wrap">
+  <div class="eyebrow">8 fighters</div><h2>Pick your halimaw</h2>
+  <p class="lead">Each one plays differently. Tap a fighter to see their Q, W, E, R and super.</p>
+  <div class="roster" id="grid"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</div></section>
+
+<section id="effects"><div class="wrap">
+  <div class="eyebrow">Built to look the part</div><h2>Real fire, water and wood</h2>
+  <p class="lead">The effects are drawn with layered glow, smoke, foam and bark texture rather than flat shapes: a gnarled balete swings for Kapre, flames curl and shed embers for Santelmo, and Sirena's tide rolls with a curling crest and spray.</p>
+  <div class="fxgrid">
+    <figure><img src="assets/shots/kapre.webp" alt="Kapre swinging a bark-textured tree" loading="lazy"><figcaption>Kapre · bark, moss, vines and leaves</figcaption></figure>
+    <figure><img src="assets/shots/santelmo.webp" alt="Santelmo's blue and orange fire" loading="lazy"><figcaption>Santelmo · curling fire, embers and smoke</figcaption></figure>
+    <figure><img src="assets/shots/sirena.webp" alt="Sirena's tidal wave" loading="lazy"><figcaption>Sirena · rolling wave, foam and spray</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="modes"><div class="wrap">
+  <div class="eyebrow">Ways to play</div><h2>Modes</h2>
+  <div class="cards">
+    <div class="card" style="--c:var(--gold)"><h3>1P Arcade</h3><p>Fight all seven rivals in a row. They get sharper every stage. Best of three rounds, 60 seconds each.</p></div>
+    <div class="card" style="--c:var(--teal)"><h3>2P Versus</h3><p>Two players, one keyboard. Pick any two halimaw and settle it.</p></div>
+    <div class="card" style="--c:var(--leaf)"><h3>Training</h3><p>Infinite time, fast cooldowns and a fast meter. Try every skill and super on a dummy.</p></div>
+  </div>
+  <div class="cards">
+    <div class="card" style="--c:var(--fire)"><h3>Block, parry, break</h3><p>Blocking takes chip damage and drains your guard. Time a block right as a hit lands to parry and stun the attacker. Run the guard dry and you are stunned.</p></div>
+    <div class="card" style="--c:var(--violet)"><h3>Status effects</h3><p>Burn, root, blind, curse, charm and dizzy change how a fight plays out. Dizzy even reverses your left and right.</p></div>
+    <div class="card" style="--c:var(--red)"><h3>Phone friendly</h3><p>On-screen buttons appear on touch screens. Rotate to landscape and play.</p></div>
+  </div>
+</div></section>
+
+<section id="controls"><div class="wrap">
+  <div class="eyebrow">Keyboard</div><h2>Controls</h2>
+  <div class="ctl">
+    <table><tr><th colspan="2">Player 1</th></tr><tr><td>Move / jump</td><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd></td></tr><tr><td>Attack combo</td><td><kbd>Space</kbd></td></tr><tr><td>Skills</td><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd></td></tr><tr><td>Super</td><td><kbd>X</kbd></td></tr><tr><td>Block</td><td><kbd>↓</kbd> or <kbd>Z</kbd></td></tr><tr><td>Dodge</td><td><kbd>Shift</kbd></td></tr><tr><td>Pause / sound</td><td><kbd>Esc</kbd> <kbd>M</kbd></td></tr></table>
+    <table><tr><th colspan="2">Player 2</th></tr><tr><td>Move / jump</td><td><kbd>J</kbd> <kbd>L</kbd> <kbd>I</kbd></td></tr><tr><td>Attack combo</td><td><kbd>;</kbd></td></tr><tr><td>Skills</td><td><kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd></td></tr><tr><td>Super</td><td><kbd>P</kbd></td></tr><tr><td>Block</td><td><kbd>K</kbd></td></tr><tr><td>Dodge</td><td><kbd>,</kbd></td></tr></table>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Ready to <span style="color:var(--gold)">clash?</span></h2>
+  <div class="cta"><a class="btn" href="play.html">Play now</a><button class="btn ghost" id="inst" type="button" hidden>Install as app</button></div>
+</div></section>
+<footer><div class="wrap">Halimaw Clash · from the makers of Christmas Clash · creatures drawn from Philippine folklore</div></footer>
+<script src="assets/game/data.js"></script>
+<script src="assets/site.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

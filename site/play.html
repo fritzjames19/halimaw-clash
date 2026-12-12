@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05101a">
+<title>Halimaw Clash – Play</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:800;src:url(assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;src:url(assets/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-display:block}
+html,body{margin:0;height:100%;background:#02070c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;touch-action:none;background:#05101a}
+.back{position:fixed;top:6px;left:8px;z-index:3;font:700 12px "DM Sans",sans-serif;color:#9db;text-decoration:none;opacity:.7}
+body.demo .back{display:none}body.demo canvas{pointer-events:none}
+#rot{display:none;position:fixed;inset:0;background:#05101a;color:#ffcf5a;font:800 26px "Big Shoulders Display",sans-serif;align-items:center;justify-content:center;text-align:center;z-index:9;padding:20px}
+@media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">‹ HALIMAWCLASH.COM</a>
+<div id="wrap"><canvas id="game" width="960" height="540"></canvas></div>
+<div id="rot">ROTATE YOUR PHONE<br>TO LANDSCAPE TO PLAY</div>
+<script>
+// pre-warm the fonts so the canvas never draws with fallbacks
+Promise.all(['800 40px "Big Shoulders Display"','900 40px "Big Shoulders Display"','700 14px "DM Sans"','400 14px "DM Sans"'].map(function(f){return document.fonts.load(f)})).catch(function(){});
+</script>
+<script src="assets/game/fx.js"></script>
+<script src="assets/game/data.js"></script>
+<script src="assets/game/motion.js"></script>
+<script src="assets/game/engine.js"></script>
+<script src="assets/game/render.js"></script>
+<script src="assets/game/game.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* online.js - Halimaw Clash online: Supabase accounts + ranks + Quick Match, PeerJS link, lockstep input sync, DOM panels. */
 (function () {
   const CFG = window.HALIMAW_CONFIG || {}, ON = !!(CFG.url && CFG.key);
-  const UOK = /^[a-z0-9_]{3,16}$/, EM = (u) => u + '@halimaw.player';
+  const UOK = /^[a-z0-9_]{3,16}$/, EM = (u) => u + '@example.com';
   const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }, { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' }, { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' }, { urls: 'turns:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }];
   const O = { on: ON, ses: null, status: '', code: '', opp: '', oppUser: '', host: false, me: 0, linked: false, handlers: {}, tx: null, qmTimer: 0, hbTimer: 0, key: '' };
   window.Online = O;

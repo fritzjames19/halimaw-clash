@@ -18,7 +18,7 @@ Online fights are peer to peer (PeerJS); Supabase is used for accounts, Quick Ma
 2. Open **Email**. Turn **OFF** "Confirm email". Keep sign-ups allowed. **Save**.
 
 Players use a username and a password. The game turns the username into a hidden email
-(`username@halimaw.player`), so nobody needs a real email address.
+(`username@example.com`), so nobody needs a real email address.
 
 ## Step 4: Copy your two keys
 **Project Settings**, then **API**: copy the **Project URL** and the **anon public** key (starts with `eyJ`).
@@ -37,7 +37,7 @@ You can also play a friend with **CREATE ROOM** (share the 5-letter code) and **
 
 ## Good to know
 - Ranked online results count only when both players' games report the same winner.
-- **Forgot password:** there is no email, so make a new account, or set a new password in Supabase under Authentication > Users (`username@halimaw.player`).
+- **Forgot password:** there is no email, so make a new account, or set a new password in Supabase under Authentication > Users (`username@example.com`).
 - **Removing a cheater:** Table Editor > profiles, delete the row.
 - **Free plan:** Supabase pauses a free project after a week with no use. Open the dashboard and click Restore.
 - Online play uses free public STUN/TURN servers. A few strict networks may fail to connect; try another network or a friend room.

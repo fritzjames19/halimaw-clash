@@ -17,6 +17,13 @@ html,body{margin:0;height:100%;background:#02070c;overflow:hidden;touch-action:n
 canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;touch-action:none;background:#05101a}
 .back{position:fixed;top:6px;left:8px;z-index:3;font:700 12px "DM Sans",sans-serif;color:#9db;text-decoration:none;opacity:.7}
 body.demo .back{display:none}body.demo canvas{pointer-events:none}
+#ov{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(2,8,14,.78);font:400 15px "DM Sans",sans-serif;color:#eaf6f0}#ov[hidden]{display:none}
+#ov .box{width:min(440px,92vw);max-height:92vh;overflow:auto;background:#0a1f26;border:2px solid #ffcf5a;border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#ov h3{margin:0 0 8px;font:900 34px "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#ffcf5a}#ov p{margin:0 0 12px;color:#9fc4bb}
+#ov input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px;border-radius:10px;border:2px solid #2b5a58;background:#05101a;color:#fff;font:700 18px "DM Sans",sans-serif;-webkit-user-select:text;user-select:text}#ov input:focus{outline:none;border-color:#ffcf5a}
+#ov .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#ov button{flex:1;min-width:90px;padding:11px 14px;border:0;border-radius:10px;background:#ffcf5a;color:#241500;font:900 19px "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}#ov button.ghost{background:transparent;color:#fff;box-shadow:0 0 0 2px #4a7 inset}
+#ov .err{min-height:20px;color:#ff8a8a;font-weight:700;margin-bottom:4px}#ov .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#ov .tabs button{flex:none;min-width:0;padding:6px 10px;font-size:15px;background:#123;color:#9fc4bb}#ov .tabs button.on{background:#ffcf5a;color:#241500}
+#ov table{width:100%;border-collapse:collapse}#ov th,#ov td{padding:5px 6px;text-align:left;border-bottom:1px solid rgba(150,230,200,.15)}#ov th{color:#ffcf5a;font-size:12px;text-transform:uppercase;letter-spacing:.1em}#ov .m{color:#9fc4bb;font-size:13px}#ov .rk{min-height:120px;max-height:55vh;overflow:auto}
 #rot{display:none;position:fixed;inset:0;background:#05101a;color:#ffcf5a;font:800 26px "Big Shoulders Display",sans-serif;align-items:center;justify-content:center;text-align:center;z-index:9;padding:20px}
 @media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
 </style>
@@ -24,6 +31,7 @@ body.demo .back{display:none}body.demo canvas{pointer-events:none}
 <body>
 <a class="back" href="index.html">‹ HALIMAWCLASH.COM</a>
 <div id="wrap"><canvas id="game" width="960" height="540"></canvas></div>
+<div id="ov" hidden></div>
 <div id="rot">ROTATE YOUR PHONE<br>TO LANDSCAPE TO PLAY</div>
 <script>
 // pre-warm the fonts so the canvas never draws with fallbacks
@@ -34,6 +42,9 @@ Promise.all(['800 40px "Big Shoulders Display"','900 40px "Big Shoulders Display
 <script src="assets/game/motion.js"></script>
 <script src="assets/game/engine.js"></script>
 <script src="assets/game/render.js"></script>
+<script src="assets/lib/peerjs.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/game/online.js"></script>
 <script src="assets/game/game.js"></script>
 </body>
 </html>

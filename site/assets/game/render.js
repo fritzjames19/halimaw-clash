@@ -54,7 +54,7 @@
     if (f.st.charm) body(c, s, 0.22, Eng.silhouette(f.id, '#ff7ab8'));
     if (f.st.blind) body(c, s, 0.3, Eng.silhouette(f.id, '#555566'));
     if (f.armor > 0) { c.save(); c.globalCompositeOperation = 'lighter'; body(c, s, 0.22 + 0.1 * Math.sin(S.time * 10), Eng.silhouette(f.id, '#b98a50')); c.restore(); }
-    if (f.bk) { c.save(); const g = c.createRadialGradient(f.x + f.face * 40, GY - f.h - 140, 10, f.x + f.face * 40, GY - f.h - 140, 120); g.addColorStop(0, 'rgba(150,210,255,.0)'); g.addColorStop(0.7, 'rgba(150,210,255,' + (f.bh < 0.15 ? 0.5 : 0.28) + ')'); g.addColorStop(1, 'rgba(150,210,255,0)'); c.fillStyle = g; c.globalCompositeOperation = 'lighter'; c.fillRect(f.x - 120, GY - f.h - 280, 320, 300); c.restore(); }
+    if (f.bk) { c.save(); const cx0 = f.x + f.face * 40, g = c.createRadialGradient(cx0, GY - f.h - 150, 10, cx0, GY - f.h - 150, 120); g.addColorStop(0, 'rgba(150,210,255,.0)'); g.addColorStop(0.72, 'rgba(150,210,255,' + (f.bh < 0.15 ? 0.7 : 0.42) + ')'); g.addColorStop(1, 'rgba(150,210,255,0)'); c.fillStyle = g; c.globalCompositeOperation = 'lighter'; c.fillRect(cx0 - 125, GY - f.h - 150 - 125, 250, 250); c.restore(); }
     if (f.st.root) { for (let i = -2; i <= 2; i++) Fx.vine(c, f.x + i * 22, GY + 3, f.x + i * 14 + Math.sin(S.time * 2 + i) * 4, GY - 80 - Math.abs(i) * 14, 8, 8, S.time, true); }
     if (f.st.dizzy) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 3; i++) { const a = S.time * 5 + i * 2.1, x = f.x + Math.cos(a) * 42, y = GY - f.h - DH - 14 + Math.sin(a) * 9; c.drawImage(Fx.soft(255, 220, 90, 48, [[0, 1], [0.4, 0.5], [1, 0]]), x - 16, y - 16, 32, 32); } c.restore(); }
   }

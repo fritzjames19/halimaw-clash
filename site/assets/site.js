@@ -31,3 +31,13 @@
   let dp; const inst = document.getElementById('inst'); addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); dp = e; if (inst) inst.hidden = false; });
   if (inst) inst.onclick = async () => { if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; inst.hidden = true; };
 })();
+
+/* share */
+(function () {
+  const url = location.origin + location.pathname.replace(/index\.html$/, ''), txt = 'Halimaw Clash: a free fighting game with Philippine folklore creatures. Tikbalang, Kapre, Diwata and more!', e = encodeURIComponent;
+  const L = { fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e(url), x: 'https://twitter.com/intent/tweet?text=' + e(txt) + '&url=' + e(url), tg: 'https://t.me/share/url?url=' + e(url) + '&text=' + e(txt), wa: 'https://wa.me/?text=' + e(txt + ' ' + url) };
+  document.querySelectorAll('.share a[data-s]').forEach((a) => { a.href = L[a.dataset.s]; });
+  const n = document.getElementById('shn'), c = document.getElementById('shc');
+  if (n && navigator.share) { n.hidden = false; n.onclick = () => navigator.share({ title: 'Halimaw Clash', text: txt, url }).catch(() => {}); }
+  if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(url); c.textContent = 'Copied!'; } catch (x) { prompt('Copy this link', url); } setTimeout(() => { c.textContent = 'Copy link'; }, 1800); };
+})();

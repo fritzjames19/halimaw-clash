@@ -1,3 +1,4 @@
 [build]
   publish = "site"
-  command = ""
+  # fills in the full site address for social share previews
+  command = "sed -i \"s|__SITE_URL__|${URL:-}|g\" site/index.html"

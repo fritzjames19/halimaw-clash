@@ -1,0 +1,7 @@
+{
+  "appId": "com.halimawclash.game",
+  "appName": "Halimaw Clash",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#050f18" }
+}

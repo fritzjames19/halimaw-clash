@@ -7,7 +7,9 @@
 <meta name="description" content="Halimaw Clash is a free fighting game starring Tikbalang, Diwata, Tiktik, Kapre, Duwende, Santelmo, Sirena and Bakunawa. Space combo, Q W E R skills, block, dodge and a screen-filling super each. Play in your browser.">
 <meta property="og:title" content="Halimaw Clash">
 <meta property="og:description" content="8 Philippine folklore creatures. One combo, four skills, block, dodge and a super each. Play free in your browser.">
-<meta property="og:image" content="assets/og.png">
+<meta property="og:image" content="__SITE_URL__/assets/og.png">
+<meta property="og:url" content="__SITE_URL__/">
+<meta name="twitter:image" content="__SITE_URL__/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050f18">
@@ -20,7 +22,7 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <nav class="top">
   <a class="logo" href="#top">Halimaw <b>Clash</b></a>
-  <div class="links"><a href="#learn">Tutorial</a><a href="#watch">Watch</a><a href="#roster">Fighters</a><a href="#effects">Effects</a><a href="#controls">Controls</a><a class="btn sm" href="play.html">Play</a></div>
+  <div class="links"><a href="#learn">Tutorial</a><a href="#watch">Watch</a><a href="#roster">Fighters</a><a href="#effects">Effects</a><a href="#controls">Controls</a><a href="#get">Download</a><a class="btn sm" href="play.html">Play</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -97,9 +99,18 @@
   </div>
 </div></section>
 
-<section class="final"><div class="wrap">
+<section class="final" id="get"><div class="wrap">
   <h2>Ready to <span style="color:var(--gold)">clash?</span></h2>
-  <div class="cta"><a class="btn" href="play.html">Play now</a><button class="btn ghost" id="inst" type="button" hidden>Install as app</button></div>
+  <div class="cta"><a class="btn" href="play.html">Play now</a><a class="btn ghost" id="apk" href="https://github.com/fritzjames19/halimaw-clash/releases/download/apk-latest/HalimawClash.apk" download>Download Android APK</a><button class="btn ghost" id="inst" type="button" hidden>Install as app</button></div>
+  <p class="apknote">Android: download the APK, open it, and allow "install unknown apps" when asked. Works offline for arcade; online needs internet.</p>
+  <div class="share"><span>Share the game</span>
+    <button type="button" id="shn" hidden>Share…</button>
+    <a data-s="fb" target="_blank" rel="noopener">Facebook</a>
+    <a data-s="x" target="_blank" rel="noopener">X</a>
+    <a data-s="tg" target="_blank" rel="noopener">Telegram</a>
+    <a data-s="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" id="shc">Copy link</button>
+  </div>
 </div></section>
 <footer><div class="wrap">Halimaw Clash · from the makers of Christmas Clash · creatures drawn from Philippine folklore</div></footer>
 <script src="assets/game/data.js"></script>

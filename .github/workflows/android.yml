@@ -1,0 +1,58 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'android-wrap/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Wrap the site with Capacitor
+        run: |
+          mkdir -p build && cd build
+          npm init -y >/dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cp ../android-wrap/capacitor.config.json .
+          mkdir www && cp -r ../site/* www/
+          rm -rf www/supabase www/SETUP-ONLINE.md www/sw.js
+          # the app has its own offline copy of the game, so skip the service worker
+          sed -i 's/__SITE_URL__//g' www/index.html
+          npx cap add android
+          npx cap sync android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's|<activity|<activity android:screenOrientation="sensorLandscape"|' $M
+          S=android/app/src/main/res/values/styles.xml
+          sed -i 's|<item name="android:background">@null</item>|<item name="android:background">@null</item><item name="android:windowFullscreen">true</item><item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>|' $S
+      - name: App icon
+        run: |
+          cd build
+          for d in mipmap-mdpi:48 mipmap-hdpi:72 mipmap-xhdpi:96 mipmap-xxhdpi:144 mipmap-xxxhdpi:192; do
+            n=${d%%:*}; px=${d##*:}
+            python3 -m pip -q install pillow
+            python3 - "$n" "$px" <<'PY'
+          import sys
+          from PIL import Image
+          n,px=sys.argv[1],int(sys.argv[2])
+          im=Image.open('../site/assets/icons/icon-512.png').convert('RGBA').resize((px,px))
+          for f in ('ic_launcher.png','ic_launcher_round.png','ic_launcher_foreground.png'):
+              im.save(f'android/app/src/main/res/{n}/{f}')
+          PY
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/*.xml
+      - name: Build APK
+        run: cd build/android && ./gradlew assembleDebug --no-daemon
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/android/app/build/outputs/apk/debug/app-debug.apk HalimawClash.apk
+          gh release delete apk-latest --cleanup-tag -y || true
+          gh release create apk-latest HalimawClash.apk --title "Halimaw Clash Android APK" --notes "Latest Android build. Download HalimawClash.apk, open it on your phone and allow installs from this source."

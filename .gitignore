@@ -1,2 +1,8 @@
 tools/tutorial/frames/
 *.zip
+tools/reel/frames/
+tools/reel/*.mp4
+tools/reel/*.wav
+tools/reel/test_*.jpg
+tools/reel/*sheet.jpg
+tools/reel/*.ttf
